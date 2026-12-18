@@ -38,6 +38,23 @@ There are three demos provided to get started:
 
 We are currently working on a demo to convert a surface map initialization to a volume map.
 
+## Python landmark demo
+
+The CPU implementation of the landmark demo uses NumPy, SciPy and Open3D. The shared library builds with CMake 3.18 or later, a C++17 compiler and Eigen. OpenMP is enabled when available.
+
+```bash
+python -m pip install numpy scipy open3d
+cmake -S python -B build/svm -DCMAKE_BUILD_TYPE=Release
+cmake --build build/svm --config Release
+python python/svm.py data/centaur_0_to_centaur_1/meshes.mat mapped.mat \
+  --landmarks data/centaur_0_to_centaur_1/landmarks.mat \
+  --library build/svm/libsvm_geometry.so
+```
+
+Use `build/svm/Release/svm_geometry.dll` for a Visual Studio build, or `build/svm/libsvm_geometry.dylib` on macOS. If CMake cannot find Eigen, pass `-DEIGEN_INCLUDE_DIR` with the path to the directory containing `Eigen/`.
+
+For other mesh pairs, pass a MAT file with `src_v`, `src_t`, `tgt_v`, `tgt_t`, `land_src` and `land_tgt`. Vertex indices start at one. The output `pred_v` and `reverse_v` give both directions of the vertex map in the input vertex order. Landmarks initialize the optimization. The Python implementation uses SciPy L-BFGS-B, Open3D surface projections and an Eigen kernel for tetrahedron projections and signed singular values.
+
 ## Development
 Please contact Mazdak Abulnaga, abulnaga@mit.edu.
 

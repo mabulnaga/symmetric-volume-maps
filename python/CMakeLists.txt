@@ -1,0 +1,11 @@
+cmake_minimum_required(VERSION 3.18)
+project(svm_geometry LANGUAGES CXX)
+
+find_path(EIGEN_INCLUDE_DIR Eigen/Core PATH_SUFFIXES eigen3 REQUIRED)
+find_package(OpenMP)
+add_library(svm_geometry SHARED geometry.cpp)
+target_include_directories(svm_geometry PRIVATE ${EIGEN_INCLUDE_DIR})
+target_compile_features(svm_geometry PRIVATE cxx_std_17)
+if(OpenMP_CXX_FOUND)
+    target_link_libraries(svm_geometry PRIVATE OpenMP::OpenMP_CXX)
+endif()
